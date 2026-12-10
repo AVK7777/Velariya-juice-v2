@@ -1,0 +1,2666 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VELARIYA — Та, что за завесой | Таро и нумерология онлайн</title>
+  <meta name="description" content="Глубокая консультация по вашей ситуации с помощью Таро и нумерологии. Одна консультация — одна тема. 25 000 ₸.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Marcellus&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-top: #0E0A09;
+      --bg-mid1: #1A1210;
+      --bg-mid2: #241A17;
+      --bg-bot: #2B201C;
+      --gold: #D4B483;
+      --gold-light: #F3E3C3;
+      --gold-dark: #A9825A;
+      --rose: #C98A7B;
+      --rose-hover: #A8695C;
+      --milk: #F3E9DE;
+      --muted: #BFAE9F;
+      --glass-bg: linear-gradient(180deg, rgba(46, 34, 30, 0.79) 0%, rgba(30, 20, 18, 0.85) 100%);
+      --glass-border: rgba(212, 180, 131, 0.22);
+      --hairline: rgba(212, 180, 131, 0.18);
+      --shadow-glass: 0 20px 50px rgba(14, 10, 9, 0.45);
+      --glow-rose: 0 8px 24px rgba(201, 138, 123, 0.28);
+      --glow-rose-hover: 0 10px 30px rgba(201, 138, 123, 0.42);
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-wordmark: 'Marcellus', Georgia, serif;
+      --font-body: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-top);
+      color: var(--milk);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.625;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid1) 28%, var(--bg-mid2) 68%, var(--bg-bot) 100%);
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Subtle starfield canvas */
+    #starfield {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Soft nebula glows */
+    .nebula {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(110px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.22;
+    }
+    .nebula-1 {
+      width: 620px;
+      height: 620px;
+      background: radial-gradient(circle, var(--rose) 0%, transparent 70%);
+      top: 120px;
+      right: -120px;
+    }
+    .nebula-2 {
+      width: 540px;
+      height: 540px;
+      background: radial-gradient(circle, var(--gold) 0%, transparent 70%);
+      top: 1600px;
+      left: -180px;
+      opacity: 0.14;
+    }
+    .nebula-3 {
+      width: 680px;
+      height: 680px;
+      background: radial-gradient(circle, var(--rose) 0%, transparent 70%);
+      top: 3900px;
+      right: -200px;
+      opacity: 0.16;
+    }
+
+    .page-wrap {
+      position: relative;
+      z-index: 1;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+
+    /* Typography helpers */
+    .gold-gradient-text {
+      background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 50%, var(--gold-dark) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      color: var(--gold);
+    }
+
+    .eyebrow {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 400;
+      font-size: 22px;
+      line-height: 26px;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    .section-heading {
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: 46px;
+      line-height: 52px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .text-center {
+      text-align: center;
+    }
+
+    /* Glass surface */
+    .glass {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: var(--shadow-glass);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 46px;
+      padding: 0 28px;
+      border-radius: 40px;
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: background-color 180ms ease, box-shadow 180ms ease, transform 120ms ease, border-color 180ms ease;
+      white-space: nowrap;
+    }
+    .btn:active {
+      transform: translateY(1px);
+    }
+    .btn-primary {
+      background-color: var(--rose);
+      color: var(--milk);
+      box-shadow: var(--glow-rose);
+    }
+    .btn-primary:hover {
+      background-color: var(--rose-hover);
+      box-shadow: var(--glow-rose-hover);
+    }
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--milk);
+      border: 1px solid rgba(212, 180, 131, 0.45);
+      font-size: 13.5px;
+    }
+    .btn-secondary:hover {
+      border-color: var(--gold);
+      background-color: rgba(212, 180, 131, 0.08);
+    }
+
+    /* Header */
+    .site-header {
+      width: 100%;
+      padding: 20px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      z-index: 20;
+    }
+    .header-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+    .header-logo {
+      width: 32px;
+      height: 28px;
+      object-fit: contain;
+      display: block;
+    }
+    .header-name {
+      font-family: var(--font-wordmark);
+      font-size: 22px;
+      line-height: 26px;
+      letter-spacing: 0.08em;
+      color: var(--milk);
+    }
+    .badge-18 {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background-color: var(--rose);
+      border: 1px solid var(--gold-light);
+      color: var(--milk);
+      font-family: var(--font-body);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0;
+    }
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 34px;
+    }
+    .header-nav a {
+      font-family: var(--font-body);
+      font-size: 13px;
+      line-height: 18px;
+      color: var(--milk);
+      text-decoration: none;
+      position: relative;
+      padding: 4px 0;
+    }
+    .header-nav a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 1px;
+      background-color: var(--gold);
+      transition: width 200ms ease;
+    }
+    .header-nav a:hover::after {
+      width: 100%;
+    }
+    .header-cta {
+      height: 38px;
+      padding: 0 22px;
+      font-size: 13px;
+    }
+    .burger-btn {
+      display: none;
+      background: transparent;
+      border: 1px solid rgba(212, 180, 131, 0.35);
+      border-radius: 8px;
+      width: 44px;
+      height: 44px;
+      align-items: center;
+      justify-content: center;
+      color: var(--milk);
+      cursor: pointer;
+    }
+
+    /* Mobile drawer */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(14, 10, 9, 0.96);
+      backdrop-filter: blur(20px);
+      z-index: 100;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      padding: 24px;
+    }
+    .mobile-menu.open {
+      display: flex;
+    }
+    .mobile-menu a {
+      font-family: var(--font-display);
+      font-size: 28px;
+      color: var(--milk);
+      text-decoration: none;
+    }
+    .mobile-menu-close {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: transparent;
+      border: none;
+      color: var(--milk);
+      width: 48px;
+      height: 48px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Hero */
+    .hero {
+      padding-top: 100px;
+      padding-bottom: 110px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 520px 1fr;
+      gap: 72px;
+      align-items: center;
+    }
+    .hero-copy {
+      max-width: 520px;
+    }
+    .hero-wordmark-wrap {
+      overflow: hidden;
+      margin-top: 18px;
+    }
+    .hero-wordmark {
+      font-family: var(--font-wordmark);
+      font-size: 120px;
+      line-height: 1.02;
+      font-weight: 400;
+      letter-spacing: 0.02em;
+      display: block;
+    }
+    .hero-tagline {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 30px;
+      line-height: 34px;
+      color: var(--milk);
+      margin-top: 6px;
+    }
+    .hero-lead {
+      font-size: 19px;
+      line-height: 30px;
+      color: var(--milk);
+      margin-top: 24px;
+      max-width: 480px;
+    }
+    .hero-text {
+      font-size: 15px;
+      line-height: 24px;
+      color: var(--milk);
+      margin-top: 14px;
+      max-width: 480px;
+      opacity: 0.92;
+    }
+    .hero-price-row {
+      margin-top: 28px;
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .hero-price-num {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 500;
+      color: var(--gold);
+    }
+    .hero-price-note {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .hero-actions {
+      margin-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    /* Hero Visual (Arch + Zodiac + Bird + 3 Tarot Cards) */
+    .hero-visual-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .hero-arch {
+      position: relative;
+      width: 100%;
+      max-width: 408px;
+      height: 540px;
+      border-radius: 204px 204px 24px 24px;
+      border: 1px solid rgba(212, 180, 131, 0.35);
+      background: radial-gradient(circle at 50% 42%, rgba(201, 138, 123, 0.16) 0%, rgba(30, 20, 18, 0.4) 68%, rgba(14, 10, 9, 0.6) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hero-arch-glow {
+      position: absolute;
+      inset: 20px;
+      border-radius: 184px 184px 16px 16px;
+      background: radial-gradient(circle at 50% 45%, rgba(201, 138, 123, 0.28) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .zodiac-ring {
+      width: 330px;
+      height: 330px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .zodiac-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      color: var(--gold);
+      opacity: 0.75;
+    }
+    .hero-bird {
+      width: 132px;
+      height: 116px;
+      object-fit: contain;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Tarot Card Backs */
+    .tarot-card-back {
+      position: absolute;
+      width: 104px;
+      height: 196px;
+      border-radius: 8px;
+      background-color: #211714;
+      border: 1px solid rgba(212, 180, 131, 0.55);
+      box-shadow: 0 14px 32px rgba(14, 10, 9, 0.65);
+      padding: 7px;
+      z-index: 3;
+      background-image: repeating-linear-gradient(
+        45deg,
+        rgba(212, 180, 131, 0.07) 0px,
+        rgba(212, 180, 131, 0.07) 1px,
+        transparent 1px,
+        transparent 7px
+      );
+    }
+    .tarot-card-inner {
+      width: 100%;
+      height: 100%;
+      border: 1px solid rgba(212, 180, 131, 0.42);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .tarot-card-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(212, 180, 131, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .tarot-card-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--gold);
+      opacity: 0.8;
+    }
+    .tarot-1 {
+      top: 34px;
+      left: -28px;
+      transform: rotate(-12deg);
+    }
+    .tarot-2 {
+      top: 52px;
+      right: -26px;
+      transform: rotate(10deg);
+    }
+    .tarot-3 {
+      bottom: 36px;
+      right: -18px;
+      transform: rotate(-8deg);
+    }
+
+    .hero-arch-caption {
+      margin-top: 16px;
+      font-size: 13px;
+      line-height: 20px;
+      color: var(--muted);
+      text-align: center;
+    }
+    .scroll-cue {
+      margin-top: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 13px;
+      line-height: 20px;
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    /* Ribbon */
+    .ribbon-section {
+      padding-top: 16px;
+    }
+    .ribbon-card {
+      border-radius: 14px;
+      padding: 22px 32px;
+      text-align: center;
+      font-size: 14.5px;
+      line-height: 23px;
+      color: var(--milk);
+    }
+
+    /* Topics */
+    .topics-section {
+      padding-top: 124px;
+    }
+    .topics-grid {
+      margin-top: 56px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .flip-card {
+      perspective: 1000px;
+      height: 296px;
+      cursor: pointer;
+    }
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card:hover .flip-card-inner,
+    .flip-card.flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-card-front,
+    .flip-card-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 20px;
+      padding: 28px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .flip-card-back {
+      transform: rotateY(180deg);
+      background: #2B201C;
+      border: 1px solid rgba(212, 180, 131, 0.32);
+      box-shadow: var(--shadow-glass);
+    }
+    .badge-often {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      background-color: var(--gold-light);
+      color: #7A6A58;
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 3px 10px;
+      border-radius: 20px;
+    }
+    .topic-title {
+      font-family: var(--font-display);
+      font-size: 24px;
+      line-height: 28px;
+      font-weight: 500;
+      color: var(--milk);
+      padding-right: 78px;
+    }
+    .topic-desc {
+      margin-top: 14px;
+      font-size: 15px;
+      line-height: 24px;
+      color: var(--milk);
+      opacity: 0.9;
+    }
+    .topic-hint {
+      font-size: 13px;
+      line-height: 20px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .topic-question {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 20px;
+      line-height: 26px;
+      color: var(--milk);
+      margin-top: 12px;
+    }
+    .topic-link {
+      font-size: 13.5px;
+      color: var(--gold);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      align-self: flex-start;
+    }
+    .topics-sub {
+      margin-top: 44px;
+      text-align: center;
+      font-size: 14px;
+      line-height: 22px;
+      color: var(--muted);
+    }
+    .topics-note {
+      margin-top: 28px;
+      border-radius: 16px;
+      padding: 24px 32px;
+      font-size: 13.5px;
+      line-height: 22px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* Approach */
+    .approach-section {
+      padding-top: 128px;
+    }
+    .approach-grid {
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 64px;
+      align-items: start;
+    }
+    .portrait-wrap {
+      position: relative;
+      width: 380px;
+      height: 490px;
+    }
+    .portrait-arch {
+      width: 100%;
+      height: 100%;
+      border-radius: 190px 190px 24px 24px;
+      overflow: hidden;
+      border: 1px solid rgba(212, 180, 131, 0.35);
+      position: relative;
+    }
+    .portrait-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+    .portrait-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 62%, rgba(14, 10, 9, 0.86) 100%);
+      pointer-events: none;
+    }
+    .portrait-caption {
+      position: absolute;
+      bottom: 24px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-family: var(--font-display);
+      font-size: 22px;
+      color: var(--milk);
+    }
+    .portrait-tag {
+      position: absolute;
+      top: 28px;
+      left: -16px;
+      padding: 8px 18px;
+      border-radius: 20px;
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 16px;
+      color: var(--milk);
+      z-index: 2;
+    }
+    .approach-heading {
+      max-width: 520px;
+    }
+    .approach-intro {
+      margin-top: 24px;
+      font-size: 17px;
+      line-height: 27px;
+      color: var(--milk);
+    }
+    .approach-list {
+      margin-top: 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+    .approach-item {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+    .icon-slot {
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      filter: drop-shadow(0 0 8px rgba(212, 180, 131, 0.25));
+    }
+    .approach-item-title {
+      font-size: 17px;
+      line-height: 24px;
+      font-weight: 500;
+      color: var(--milk);
+    }
+    .approach-item-text {
+      margin-top: 8px;
+      font-size: 14.5px;
+      line-height: 23px;
+      color: var(--milk);
+      opacity: 0.9;
+    }
+
+    /* How it works (Timeline) */
+    .how-section {
+      padding-top: 132px;
+    }
+    .timeline {
+      margin: 64px auto 0;
+      max-width: 720px;
+      position: relative;
+      padding-left: 36px;
+    }
+    .timeline-spine-bg {
+      position: absolute;
+      left: 5px;
+      top: 8px;
+      bottom: 8px;
+      width: 1px;
+      background-color: rgba(201, 138, 123, 0.22);
+    }
+    .timeline-spine-fill {
+      position: absolute;
+      left: 5px;
+      top: 8px;
+      width: 1px;
+      height: 0%;
+      background-color: var(--rose);
+      transition: height 120ms linear;
+    }
+    .timeline-list {
+      display: flex;
+      flex-direction: column;
+      gap: 48px;
+    }
+    .timeline-item {
+      position: relative;
+    }
+    .timeline-node {
+      position: absolute;
+      left: -36px;
+      top: 5px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background-color: #2B201C;
+      border: 2px solid var(--rose);
+      transition: background-color 300ms ease, box-shadow 300ms ease;
+    }
+    .timeline-item.active .timeline-node {
+      background-color: var(--rose);
+      box-shadow: 0 0 0 3px rgba(243, 233, 222, 0.25);
+    }
+    .timeline-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .timeline-title {
+      font-size: 16px;
+      line-height: 22px;
+      font-weight: 500;
+      color: var(--milk);
+    }
+    .timeline-chip {
+      font-size: 12px;
+      color: var(--gold);
+      background-color: rgba(212, 180, 131, 0.14);
+      padding: 4px 12px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+    .timeline-text {
+      margin-top: 8px;
+      font-size: 13px;
+      line-height: 20px;
+      color: var(--milk);
+      opacity: 0.9;
+    }
+
+    /* Answer Format */
+    .format-section {
+      padding-top: 96px;
+    }
+    .format-sub {
+      margin: 18px auto 0;
+      max-width: 620px;
+      text-align: center;
+      font-size: 14.5px;
+      line-height: 23px;
+      color: var(--milk);
+      opacity: 0.9;
+    }
+    .format-grid {
+      margin-top: 40px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .format-card {
+      border-radius: 16px;
+      padding: 24px 26px;
+    }
+    .format-icon {
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+    .format-title {
+      font-size: 16px;
+      line-height: 22px;
+      font-weight: 500;
+      color: var(--milk);
+    }
+    .format-text {
+      margin-top: 8px;
+      font-size: 13px;
+      line-height: 20px;
+      color: var(--muted);
+    }
+
+    /* Price */
+    .price-section {
+      padding-top: 132px;
+    }
+    .price-card {
+      border-radius: 20px;
+      padding: 56px 64px;
+      position: relative;
+      overflow: hidden;
+    }
+    .price-glow {
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(201, 138, 123, 0.22) 0%, transparent 70%);
+      top: -120px;
+      right: -80px;
+      pointer-events: none;
+    }
+    .price-amount-row {
+      margin-top: 22px;
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .price-num {
+      font-family: var(--font-display);
+      font-size: 64px;
+      line-height: 67px;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+    }
+    .price-unit {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 24px;
+      color: var(--milk);
+    }
+    .price-cols {
+      margin-top: 44px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+    }
+    .price-col-title {
+      font-size: 17px;
+      line-height: 24px;
+      font-weight: 500;
+      color: var(--milk);
+      margin-bottom: 18px;
+    }
+    .price-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .price-list li {
+      font-size: 14px;
+      line-height: 22px;
+      color: var(--milk);
+      padding-left: 18px;
+      position: relative;
+      opacity: 0.92;
+    }
+    .price-list li::before {
+      content: '•';
+      position: absolute;
+      left: 0;
+      color: var(--gold);
+    }
+    .price-divider {
+      margin-top: 40px;
+      height: 1px;
+      background-color: var(--hairline);
+    }
+    .price-note {
+      margin-top: 28px;
+      font-size: 14px;
+      line-height: 23px;
+      color: var(--milk);
+      opacity: 0.92;
+    }
+    .price-actions {
+      margin-top: 32px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .price-small {
+      margin-top: 22px;
+      font-size: 13px;
+      line-height: 20px;
+      color: var(--muted);
+    }
+
+    /* Case */
+    .case-section {
+      padding-top: 72px;
+    }
+    .case-card {
+      border-radius: 20px;
+      padding: 44px 48px;
+    }
+    .case-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .case-small {
+      margin-top: 10px;
+      font-size: 13px;
+      line-height: 20px;
+      color: var(--muted);
+    }
+    .case-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 400ms ease, margin-top 400ms ease;
+    }
+    .case-card.open .case-body {
+      max-height: 600px;
+      margin-top: 32px;
+    }
+    .case-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      padding-top: 24px;
+      border-top: 1px solid var(--hairline);
+    }
+    .case-label {
+      font-size: 16px;
+      line-height: 22px;
+      font-weight: 500;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+    .case-text {
+      font-size: 14.5px;
+      line-height: 24px;
+      color: var(--milk);
+      opacity: 0.92;
+    }
+
+    /* About */
+    .about-section {
+      padding-top: 132px;
+    }
+    .about-bird {
+      display: block;
+      width: 210px;
+      height: 176px;
+      object-fit: contain;
+      margin: 0 auto 44px;
+    }
+    .about-content {
+      max-width: 760px;
+      margin: 40px auto 0;
+    }
+    .about-p {
+      font-size: 16px;
+      line-height: 26px;
+      color: var(--milk);
+      opacity: 0.92;
+    }
+    .about-p + .about-p {
+      margin-top: 24px;
+    }
+    .about-quote {
+      margin: 44px 0;
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 30px;
+      line-height: 36px;
+      color: var(--milk);
+      text-align: center;
+    }
+    .about-sub {
+      margin-top: 48px;
+      font-family: var(--font-display);
+      font-size: 26px;
+      line-height: 32px;
+      font-weight: 500;
+      color: var(--gold);
+    }
+    .about-points {
+      margin-top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .dont-list {
+      margin-top: 20px;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .dont-list li {
+      font-size: 15px;
+      line-height: 24px;
+      color: var(--milk);
+      padding-left: 24px;
+      position: relative;
+    }
+    .dont-list li::before {
+      content: '✦';
+      position: absolute;
+      left: 0;
+      color: var(--rose);
+    }
+    .about-disclaimer {
+      margin-top: 24px;
+      font-size: 13px;
+      line-height: 20px;
+      color: var(--muted);
+    }
+
+    /* Reviews */
+    .reviews-section {
+      padding-top: 124px;
+      overflow: hidden;
+    }
+    .reviews-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .reviews-nav {
+      display: flex;
+      gap: 12px;
+    }
+    .nav-circle {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: transparent;
+      border: 1px solid rgba(212, 180, 131, 0.45);
+      color: var(--milk);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: border-color 180ms ease, background-color 180ms ease;
+    }
+    .nav-circle:hover {
+      border-color: var(--gold);
+      background-color: rgba(212, 180, 131, 0.08);
+    }
+    .reviews-track-wrap {
+      margin-top: 44px;
+      overflow: hidden;
+    }
+    .reviews-track {
+      display: flex;
+      gap: 24px;
+      transition: transform 450ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .review-card {
+      flex: 0 0 420px;
+      border-radius: 16px;
+      padding: 32px 34px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .review-quote {
+      font-size: 15px;
+      line-height: 25px;
+      color: var(--milk);
+      opacity: 0.94;
+    }
+    .review-attr {
+      margin-top: 24px;
+      font-size: 13px;
+      line-height: 20px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .review-star {
+      color: var(--gold);
+    }
+    .reviews-dots {
+      margin-top: 24px;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+    }
+    .review-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: rgba(191, 174, 159, 0.45);
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      transition: background-color 200ms ease;
+    }
+    .review-dot.active {
+      background-color: var(--rose);
+    }
+    .reviews-small {
+      margin-top: 16px;
+      text-align: center;
+      font-size: 13px;
+      line-height: 20px;
+      color: var(--muted);
+    }
+
+    /* FAQ */
+    .faq-section {
+      padding-top: 124px;
+    }
+    .faq-list {
+      margin: 48px auto 0;
+      max-width: 720px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .faq-item {
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .faq-btn {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 20px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      text-align: left;
+      cursor: pointer;
+      color: var(--milk);
+      font-family: var(--font-body);
+      font-size: 15.5px;
+      line-height: 22px;
+      font-weight: 500;
+    }
+    .faq-plus {
+      font-size: 22px;
+      line-height: 1;
+      color: var(--gold);
+      transition: transform 250ms ease;
+      flex-shrink: 0;
+    }
+    .faq-item.open .faq-plus {
+      transform: rotate(45deg);
+    }
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 300ms ease;
+    }
+    .faq-item.open .faq-answer {
+      max-height: 300px;
+    }
+    .faq-answer-inner {
+      padding: 0 28px 22px;
+      font-size: 14px;
+      line-height: 23px;
+      color: var(--milk);
+      opacity: 0.88;
+    }
+
+    /* Contacts & Form */
+    .contacts-section {
+      padding-top: 132px;
+      padding-bottom: 110px;
+    }
+    .contacts-intro {
+      margin: 18px auto 0;
+      max-width: 640px;
+      text-align: center;
+      font-size: 15px;
+      line-height: 24px;
+      color: var(--milk);
+      opacity: 0.92;
+    }
+    .contacts-grid {
+      margin-top: 44px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+    .contact-card {
+      border-radius: 16px;
+      padding: 24px 26px;
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: border-color 200ms ease, transform 150ms ease;
+    }
+    .contact-card:hover {
+      border-color: rgba(212, 180, 131, 0.5);
+      transform: translateY(-2px);
+    }
+    .contact-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .contact-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--rose);
+    }
+    .contact-name {
+      font-size: 15px;
+      line-height: 20px;
+      font-weight: 500;
+      color: var(--milk);
+    }
+    .contact-handle {
+      font-size: 13px;
+      line-height: 18px;
+      color: var(--gold);
+    }
+    .contact-action {
+      font-size: 13px;
+      line-height: 18px;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .form-card {
+      margin-top: 28px;
+      border-radius: 20px;
+      padding: 44px;
+    }
+    .form-title {
+      font-size: 20px;
+      line-height: 26px;
+      font-weight: 500;
+      color: var(--milk);
+      margin-bottom: 24px;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .form-group {
+      margin-bottom: 16px;
+    }
+    .form-input,
+    .form-select,
+    .form-textarea {
+      width: 100%;
+      background-color: rgba(14, 10, 9, 0.45);
+      border: 1px solid rgba(212, 180, 131, 0.25);
+      border-radius: 12px;
+      padding: 13px 16px;
+      color: var(--milk);
+      font-family: var(--font-body);
+      font-size: 14px;
+      outline: none;
+      transition: border-color 180ms ease;
+    }
+    .form-input,
+    .form-select {
+      height: 48px;
+    }
+    .form-textarea {
+      min-height: 96px;
+      resize: vertical;
+    }
+    .form-input::placeholder,
+    .form-textarea::placeholder {
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+    .form-input:focus,
+    .form-select:focus,
+    .form-textarea:focus {
+      border-color: var(--gold);
+    }
+    .form-select option {
+      background-color: #1E1412;
+      color: var(--milk);
+    }
+    .checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-size: 13px;
+      line-height: 20px;
+      color: var(--muted);
+    }
+    .checkbox-row input {
+      margin-top: 3px;
+      accent-color: var(--rose);
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+    .checkbox-row a {
+      color: var(--gold);
+      text-decoration: underline;
+    }
+    .form-submit {
+      margin-top: 20px;
+      background-color: var(--muted);
+      color: #2B201C;
+      font-size: 13.5px;
+      font-weight: 500;
+    }
+    .form-submit:hover {
+      background-color: var(--milk);
+    }
+    .form-note {
+      margin-top: 14px;
+      font-size: 13px;
+      line-height: 20px;
+      color: var(--muted);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--hairline);
+      padding: 68px 0 40px;
+    }
+    .footer-grid {
+      display: flex;
+      justify-content: space-between;
+      gap: 48px;
+      flex-wrap: wrap;
+    }
+    .footer-brand {
+      max-width: 300px;
+    }
+    .footer-brand-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .footer-logo {
+      width: 28px;
+      height: 24px;
+      object-fit: contain;
+    }
+    .footer-name {
+      font-family: var(--font-wordmark);
+      font-size: 24px;
+      color: var(--milk);
+      letter-spacing: 0.06em;
+    }
+    .footer-tagline {
+      margin-top: 8px;
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 18px;
+      color: var(--gold);
+    }
+    .footer-desc {
+      margin-top: 12px;
+      font-size: 14px;
+      line-height: 22px;
+      color: var(--milk);
+      opacity: 0.85;
+    }
+    .footer-cols {
+      display: flex;
+      gap: 48px;
+      flex-wrap: wrap;
+    }
+    .footer-col-title {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 500;
+      color: var(--milk);
+      margin-bottom: 14px;
+    }
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .footer-links a {
+      font-size: 13px;
+      line-height: 20px;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 180ms ease;
+    }
+    .footer-links a:hover {
+      color: var(--gold);
+    }
+    .footer-bottom {
+      margin-top: 56px;
+      padding-top: 24px;
+      border-top: 1px solid var(--hairline);
+      text-align: center;
+      font-size: 13px;
+      line-height: 20px;
+      color: var(--muted);
+    }
+
+    /* Floating mobile CTA */
+    .mobile-float-cta {
+      display: none;
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 50;
+      height: 48px;
+      padding: 0 22px;
+      border-radius: 40px;
+      background-color: var(--rose);
+      color: var(--milk);
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--glow-rose);
+    }
+
+    /* Motion classes */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 600ms ease, transform 600ms ease;
+    }
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .portrait-reveal {
+      clip-path: inset(100% 0 0 0);
+      transition: clip-path 900ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .portrait-reveal.is-visible {
+      clip-path: inset(0 0 0 0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal-item,
+      .portrait-reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        clip-path: none !important;
+        transition: none !important;
+      }
+      .flip-card-inner {
+        transition: none !important;
+      }
+    }
+
+    /* Responsive */
+    @media (max-width: 1100px) {
+      .hero-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+      }
+      .hero-wordmark {
+        font-size: clamp(56px, 8.5vw, 112px);
+      }
+      .hero-arch {
+        height: 480px;
+      }
+      .zodiac-ring {
+        width: 280px;
+        height: 280px;
+      }
+      .approach-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+      }
+      .portrait-wrap {
+        width: 100%;
+        max-width: 380px;
+        height: 460px;
+      }
+    }
+
+    @media (max-width: 960px) {
+      .site-header {
+        padding: 18px 24px;
+      }
+      .header-nav {
+        gap: 18px;
+      }
+      .header-nav a {
+        font-size: 12px;
+      }
+      .hero-grid,
+      .approach-grid,
+      .price-cols {
+        grid-template-columns: 1fr;
+        gap: 44px;
+      }
+      .hero-arch {
+        max-width: 380px;
+        height: 440px;
+      }
+      .portrait-wrap {
+        margin: 0 auto;
+        height: 420px;
+      }
+      .price-card {
+        padding: 40px 28px;
+      }
+      .topics-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .review-card {
+        flex: 0 0 340px;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .container {
+        padding: 0 20px;
+      }
+      .header-nav,
+      .header-cta {
+        display: none;
+      }
+      .burger-btn {
+        display: flex;
+      }
+      .mobile-float-cta {
+        display: inline-flex;
+      }
+      .hero {
+        padding-top: 48px;
+        padding-bottom: 72px;
+      }
+      .hero-wordmark {
+        font-size: 56px;
+      }
+      .section-heading {
+        font-size: 32px;
+        line-height: 38px;
+      }
+      .topics-grid,
+      .format-grid,
+      .contacts-grid,
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+      .timeline-head {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+      }
+      .case-card,
+      .form-card {
+        padding: 28px 20px;
+      }
+      .review-card {
+        flex: 0 0 85vw;
+        padding: 24px;
+      }
+      .footer-cols {
+        flex-direction: column;
+        gap: 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="starfield" aria-hidden="true"></canvas>
+  <div class="nebula nebula-1" aria-hidden="true"></div>
+  <div class="nebula nebula-2" aria-hidden="true"></div>
+  <div class="nebula nebula-3" aria-hidden="true"></div>
+
+  <div class="page-wrap">
+    <!-- 1. HEADER -->
+    <header class="site-header">
+      <a href="#" class="header-brand">
+        <img src="assets/img/velariya-bird.png" alt="VELARIYA" class="header-logo">
+        <span class="header-name">VELARIYA</span>
+        <span class="badge-18">18+</span>
+      </a>
+      <nav class="header-nav" aria-label="Основная навигация">
+        <a href="#konsultaciya">Консультация</a>
+        <a href="#temy">Темы</a>
+        <a href="#o-velariya">О VELARIYA</a>
+        <a href="#voprosy">Вопросы</a>
+        <a href="#kontakty">Контакты</a>
+      </nav>
+      <a href="https://t.me/kniazeva_tora" target="_blank" rel="noopener" class="btn btn-primary header-cta">Написать</a>
+      <button class="burger-btn" id="burgerBtn" aria-label="Открыть меню" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+          <line x1="4" y1="7" x2="20" y2="7"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="17" x2="20" y2="17"></line>
+        </svg>
+      </button>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Меню">
+      <button class="mobile-menu-close" id="mobileMenuClose" aria-label="Закрыть меню">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+        </svg>
+      </button>
+      <a href="#konsultaciya" class="mobile-link">Консультация</a>
+      <a href="#temy" class="mobile-link">Темы</a>
+      <a href="#o-velariya" class="mobile-link">О VELARIYA</a>
+      <a href="#voprosy" class="mobile-link">Вопросы</a>
+      <a href="#kontakty" class="mobile-link">Контакты</a>
+      <a href="https://t.me/kniazeva_tora" target="_blank" rel="noopener" class="btn btn-primary" style="margin-top:12px;">Написать в Telegram</a>
+    </div>
+
+    <main>
+      <!-- 2. HERO -->
+      <section class="hero">
+        <div class="container">
+          <div class="hero-grid">
+            <div class="hero-copy">
+              <p class="eyebrow">Таро · Нумерология · Консультации онлайн</p>
+              <div class="hero-wordmark-wrap">
+                <h1 class="hero-wordmark gold-gradient-text">VELARIYA</h1>
+              </div>
+              <p class="hero-tagline">Та, что за завесой</p>
+              <p class="hero-lead">Глубокая консультация по вашей ситуации с помощью Таро и нумерологии</p>
+              <p class="hero-text">Не быстрые ответы «да» или «нет», а разбор того, что происходит именно с вами: в отношениях, в выборе, в том, что повторяется снова и снова. Решение остаётся за вами — я помогаю увидеть ситуацию целиком.</p>
+              <div class="hero-price-row">
+                <span class="hero-price-num">25 000 ₸</span>
+                <span class="hero-price-note">· одна тема</span>
+              </div>
+              <div class="hero-actions">
+                <a href="https://t.me/kniazeva_tora" target="_blank" rel="noopener" class="btn btn-primary">Написать в Telegram</a>
+                <a href="https://wa.me/77016327755" target="_blank" rel="noopener" class="btn btn-secondary">WhatsApp</a>
+              </div>
+            </div>
+
+            <div class="hero-visual-col">
+              <div class="hero-arch">
+                <div class="hero-arch-glow"></div>
+                <div class="zodiac-ring">
+                  <svg class="zodiac-svg" viewBox="0 0 240 240" fill="none" stroke="currentColor" stroke-width="0.8">
+                    <circle cx="120" cy="120" r="110"></circle>
+                    <circle cx="120" cy="120" r="96" stroke-opacity="0.5"></circle>
+                    <line x1="120" y1="10" x2="120" y2="24"></line>
+                    <line x1="120" y1="216" x2="120" y2="230"></line>
+                    <line x1="10" y1="120" x2="24" y2="120"></line>
+                    <line x1="216" y1="120" x2="230" y2="120"></line>
+                    <text x="120" y="21" text-anchor="middle" fill="currentColor" stroke="none" font-family="Cormorant Garamond, serif" font-size="9">XII</text>
+                    <text x="172" y="34" text-anchor="middle" fill="currentColor" stroke="none" font-family="Cormorant Garamond, serif" font-size="9">I</text>
+                    <text x="208" y="72" text-anchor="middle" fill="currentColor" stroke="none" font-family="Cormorant Garamond, serif" font-size="9">II</text>
+                    <text x="221" y="123" text-anchor="middle" fill="currentColor" stroke="none" font-family="Cormorant Garamond, serif" font-size="9">III</text>
+                    <text x="208" y="174" text-anchor="middle" fill="currentColor" stroke="none" font-family="Cormorant Garamond, serif" font-size="9">IV</text>
+                    <text x="172" y="210" text-anchor="middle" fill="currentColor" stroke="none" font-family="Cormorant Garamond, serif" font-size="9">V</text>
+                    <text x="120" y="224" text-anchor="middle" fill="currentColor" stroke="none" font-family="Cormorant Garamond, serif" font-size="9">VI</text>
+                    <text x="68" y="210" text-anchor="middle" fill="currentColor" stroke="none" font-family="Cormorant Garamond, serif" font-size="9">VII</text>
+                    <text x="32" y="174" text-anchor="middle" fill="currentColor" stroke="none" font-family="Cormorant Garamond, serif" font-size="9">VIII</text>
+                    <text x="19" y="123" text-anchor="middle" fill="currentColor" stroke="none" font-family="Cormorant Garamond, serif" font-size="9">IX</text>
+                    <text x="32" y="72" text-anchor="middle" fill="currentColor" stroke="none" font-family="Cormorant Garamond, serif" font-size="9">X</text>
+                    <text x="68" y="34" text-anchor="middle" fill="currentColor" stroke="none" font-family="Cormorant Garamond, serif" font-size="9">XI</text>
+                  </svg>
+                  <img src="assets/img/velariya-bird.png" alt="Логотип VELARIYA" class="hero-bird">
+                </div>
+
+                <div class="tarot-card-back tarot-1" aria-hidden="true">
+                  <div class="tarot-card-inner"><div class="tarot-card-circle"><div class="tarot-card-dot"></div></div></div>
+                </div>
+                <div class="tarot-card-back tarot-2" aria-hidden="true">
+                  <div class="tarot-card-inner"><div class="tarot-card-circle"><div class="tarot-card-dot"></div></div></div>
+                </div>
+                <div class="tarot-card-back tarot-3" aria-hidden="true">
+                  <div class="tarot-card-inner"><div class="tarot-card-circle"><div class="tarot-card-dot"></div></div></div>
+                </div>
+              </div>
+              <p class="hero-arch-caption">VELARIYA — Таро 5 лет · Нумерология 7 лет</p>
+            </div>
+          </div>
+
+          <a href="#temy" class="scroll-cue">
+            <span>Загляните глубже</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </a>
+        </div>
+      </section>
+
+      <!-- 3. RIBBON -->
+      <section class="ribbon-section">
+        <div class="container">
+          <div class="glass ribbon-card">
+            Одна консультация — одна тема. Я выслушаю вашу историю, подготовлю расклад Таро и нумерологический расчёт по вашей теме, а затем расскажу, что вижу в вашей ситуации, и объясню всё простым и понятным языком.
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. TOPICS -->
+      <section class="topics-section" id="temy">
+        <div class="container">
+          <p class="eyebrow text-center">С чем приходят</p>
+          <h2 class="section-heading gold-gradient-text text-center">Эта консультация для вас, если…</h2>
+
+          <div class="topics-grid">
+            <div class="flip-card reveal-item" tabindex="0">
+              <div class="flip-card-inner">
+                <div class="flip-card-front glass">
+                  <span class="badge-often">чаще всего</span>
+                  <div>
+                    <h3 class="topic-title">Отношения</h3>
+                    <p class="topic-desc">Отдалился партнёр, ссоры, мысли о расставании, непонимание, что происходит между вами.</p>
+                  </div>
+                  <span class="topic-hint">Откройте карту ↻</span>
+                </div>
+                <div class="flip-card-back">
+                  <p class="topic-question">«Почему мы отдаляемся друг от друга и что в этом зависит от меня?»</p>
+                  <a href="https://t.me/kniazeva_tora" target="_blank" rel="noopener" class="topic-link">Разобрать мою ситуацию</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="flip-card reveal-item" tabindex="0">
+              <div class="flip-card-inner">
+                <div class="flip-card-front glass">
+                  <span class="badge-often">чаще всего</span>
+                  <div>
+                    <h3 class="topic-title">Самореализация</h3>
+                    <p class="topic-desc">Чем заниматься, куда двигаться, что мешает раскрыться и почему не получается начать.</p>
+                  </div>
+                  <span class="topic-hint">Откройте карту ↻</span>
+                </div>
+                <div class="flip-card-back">
+                  <p class="topic-question">«Что мне на самом деле интересно и что мешает начать?»</p>
+                  <a href="https://t.me/kniazeva_tora" target="_blank" rel="noopener" class="topic-link">Разобрать мою ситуацию</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="flip-card reveal-item" tabindex="0">
+              <div class="flip-card-inner">
+                <div class="flip-card-front glass">
+                  <div>
+                    <h3 class="topic-title">Выбор и перемены</h3>
+                    <p class="topic-desc">Переезд, смена работы, важное решение, когда страшно ошибиться.</p>
+                  </div>
+                  <span class="topic-hint">Откройте карту ↻</span>
+                </div>
+                <div class="flip-card-back">
+                  <p class="topic-question">«Стоит ли переезжать сейчас и чего я боюсь в этом решении?»</p>
+                  <a href="https://t.me/kniazeva_tora" target="_blank" rel="noopener" class="topic-link">Разобрать мою ситуацию</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="flip-card reveal-item" tabindex="0">
+              <div class="flip-card-inner">
+                <div class="flip-card-front glass">
+                  <div>
+                    <h3 class="topic-title">Повторяющиеся сценарии</h3>
+                    <p class="topic-desc">Одни и те же ситуации, люди и ошибки, которые возвращаются снова и снова.</p>
+                  </div>
+                  <span class="topic-hint">Откройте карту ↻</span>
+                </div>
+                <div class="flip-card-back">
+                  <p class="topic-question">«Почему я снова и снова оказываюсь в похожей ситуации?»</p>
+                  <a href="https://t.me/kniazeva_tora" target="_blank" rel="noopener" class="topic-link">Разобрать мою ситуацию</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="flip-card reveal-item" tabindex="0">
+              <div class="flip-card-inner">
+                <div class="flip-card-front glass">
+                  <div>
+                    <h3 class="topic-title">Семья</h3>
+                    <p class="topic-desc">Отношения с мамой, родителями и близкими: обиды, ожидания, границы.</p>
+                  </div>
+                  <span class="topic-hint">Откройте карту ↻</span>
+                </div>
+                <div class="flip-card-back">
+                  <p class="topic-question">«Как выстроить границы с мамой и не разрушить отношения?»</p>
+                  <a href="https://t.me/kniazeva_tora" target="_blank" rel="noopener" class="topic-link">Разобрать мою ситуацию</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="flip-card reveal-item" tabindex="0">
+              <div class="flip-card-inner">
+                <div class="flip-card-front glass">
+                  <div>
+                    <h3 class="topic-title">Деньги</h3>
+                    <p class="topic-desc">Отношение к деньгам и решения, которые с ними связаны.</p>
+                  </div>
+                  <span class="topic-hint">Откройте карту ↻</span>
+                </div>
+                <div class="flip-card-back">
+                  <p class="topic-question">«Почему деньги приходят и сразу уходят?»</p>
+                  <a href="https://t.me/kniazeva_tora" target="_blank" rel="noopener" class="topic-link">Разобрать мою ситуацию</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <p class="topics-sub">Не нашли свою ситуацию? Напишите — я скажу, смогу ли помочь.</p>
+          <div class="glass topics-note">
+            «Одна консультация — одна тема». Если вас волнуют и отношения, и переезд, и отношения с мамой — это три отдельные консультации по 25 000 ₸. Так каждая ситуация получает полноценное внимание, а не пару карт.
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. APPROACH -->
+      <section class="approach-section" id="konsultaciya">
+        <div class="container">
+          <div class="approach-grid">
+            <div class="portrait-wrap">
+              <div class="glass portrait-tag">Решение за вами</div>
+              <div class="portrait-arch portrait-reveal">
+                <img src="assets/img/viktoria.jpg" alt="Виктория — таролог и нумеролог VELARIYA" class="portrait-img">
+                <div class="portrait-overlay"></div>
+                <span class="portrait-caption">Виктория</span>
+              </div>
+            </div>
+
+            <div>
+              <p class="eyebrow">Подход</p>
+              <h2 class="section-heading gold-gradient-text approach-heading">Не быстрые ответы, а разбор вашей ситуации</h2>
+              <p class="approach-intro">Можно задать картам тридцать вопросов и получить тридцать коротких «да» и «нет». Я работаю иначе.</p>
+
+              <div class="approach-list">
+                <div class="approach-item">
+                  <div class="icon-slot">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                      <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                    </svg>
+                  </div>
+                  <div>
+                    <h3 class="approach-item-title">В центре — вы.</h3>
+                    <p class="approach-item-text">Я смотрю, что происходит с вами в этой ситуации, почему вы так реагируете и почему так реагируют на вас. Чувства другого человека — лишь несколькими картами, если это нужно.</p>
+                  </div>
+                </div>
+
+                <div class="approach-item">
+                  <div class="icon-slot">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+                    </svg>
+                  </div>
+                  <div>
+                    <h3 class="approach-item-title">Одна тема — целиком.</h3>
+                    <p class="approach-item-text">Выслушиваю вашу историю, подбираю расклад под неё и добавляю нумерологию по датам рождения.</p>
+                  </div>
+                </div>
+
+                <div class="approach-item">
+                  <div class="icon-slot">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                  </div>
+                  <div>
+                    <h3 class="approach-item-title">Ответ, с которым можно жить дальше.</h3>
+                    <p class="approach-item-text">Важно не только узнать, «думал ли он обо мне», но и понять, почему мне так важно это знать.</p>
+                  </div>
+                </div>
+
+                <div class="approach-item">
+                  <div class="icon-slot">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                    </svg>
+                  </div>
+                  <div>
+                    <h3 class="approach-item-title">Решение — ваше.</h3>
+                    <p class="approach-item-text">Карты дают совет. Выбор и ответственность за него остаются за вами. Без запугивания и обещаний.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. HOW IT WORKS -->
+      <section class="how-section">
+        <div class="container">
+          <p class="eyebrow text-center">Как это устроено</p>
+          <h2 class="section-heading gold-gradient-text text-center">Как проходит консультация</h2>
+
+          <div class="timeline" id="timeline">
+            <div class="timeline-spine-bg"></div>
+            <div class="timeline-spine-fill" id="timelineFill"></div>
+            <div class="timeline-list">
+              <div class="timeline-item active">
+                <div class="timeline-node"></div>
+                <div class="timeline-head">
+                  <h3 class="timeline-title">1. Вы пишете мне</h3>
+                  <span class="timeline-chip">сразу</span>
+                </div>
+                <p class="timeline-text">В Telegram или WhatsApp. С первого сообщения начинается консультация.</p>
+              </div>
+
+              <div class="timeline-item">
+                <div class="timeline-node"></div>
+                <div class="timeline-head">
+                  <h3 class="timeline-title">2. Рассказываете о ситуации</h3>
+                  <span class="timeline-chip">в переписке</span>
+                </div>
+                <p class="timeline-text">Текстом или голосовыми. Я выслушиваю, задаю вопросы и уточняю, что вы хотите понять. Если не смогу помочь с вашим запросом, скажу об этом сразу.</p>
+              </div>
+
+              <div class="timeline-item">
+                <div class="timeline-node"></div>
+                <div class="timeline-head">
+                  <h3 class="timeline-title">3. Оплата</h3>
+                  <span class="timeline-chip">после разговора</span>
+                </div>
+                <p class="timeline-text">Если я берусь за ваш запрос, вы оплачиваете консультацию по ссылке. Только после разговора.</p>
+              </div>
+
+              <div class="timeline-item">
+                <div class="timeline-node"></div>
+                <div class="timeline-head">
+                  <h3 class="timeline-title">4. Подготовка</h3>
+                  <span class="timeline-chip">до 3 дней</span>
+                </div>
+                <p class="timeline-text">Делаю расклад под вашу ситуацию, обычно 10–15 карт, и смотрю даты рождения через нумерологию. При необходимости — дополнительный расклад и совместимость.</p>
+              </div>
+
+              <div class="timeline-item">
+                <div class="timeline-node"></div>
+                <div class="timeline-head">
+                  <h3 class="timeline-title">5. Ответ</h3>
+                  <span class="timeline-chip">15 минут — 1,5 часа</span>
+                </div>
+                <p class="timeline-text">В удобном формате: письменно, аудио, созвон или видео. Затем в течение суток можно задать до 3 уточняющих вопросов по теме.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. ANSWER FORMAT -->
+      <section class="format-section">
+        <div class="container">
+          <h2 class="section-heading gold-gradient-text text-center">Формат ответа — как удобно вам</h2>
+          <p class="format-sub">Формат выбираем вместе. Если вам сложно говорить вслух, подойдёт письменный ответ; если хочется живого разговора — созвон.</p>
+
+          <div class="format-grid">
+            <div class="glass format-card">
+              <div class="format-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="16" y1="13" x2="8" y2="13"></line>
+                  <line x1="16" y1="17" x2="8" y2="17"></line>
+                </svg>
+              </div>
+              <h3 class="format-title">Письменно</h3>
+              <p class="format-text">Подробный разбор текстом, к которому можно возвращаться.</p>
+            </div>
+
+            <div class="glass format-card">
+              <div class="format-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                </svg>
+              </div>
+              <h3 class="format-title">Аудио</h3>
+              <p class="format-text">Голосовые сообщения: можно слушать в своём темпе.</p>
+            </div>
+
+            <div class="glass format-card">
+              <div class="format-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="8.5" cy="7" r="4"></circle>
+                  <line x1="20" y1="8" x2="20" y2="14"></line>
+                  <line x1="23" y1="11" x2="17" y2="11"></line>
+                </svg>
+              </div>
+              <h3 class="format-title">Созвон или видео</h3>
+              <p class="format-text">Живой разговор, где можно сразу спросить.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. PRICE -->
+      <section class="price-section" id="cena">
+        <div class="container">
+          <div class="glass price-card">
+            <div class="price-glow" aria-hidden="true"></div>
+            <p class="eyebrow">Стоимость</p>
+            <div class="price-amount-row">
+              <span class="price-num gold-gradient-text">25 000 ₸</span>
+              <span class="price-unit">— одна тема</span>
+            </div>
+
+            <div class="price-cols">
+              <div>
+                <h3 class="price-col-title">Что входит</h3>
+                <ul class="price-list">
+                  <li>Разговор о вашей ситуации в переписке</li>
+                  <li>Расклад Таро под ваш запрос (обычно 10–15 карт, при необходимости дополнительный)</li>
+                  <li>Нумерология по датам рождения и, если нужно, совместимость</li>
+                  <li>Ответ в удобном формате: письменно, аудио, созвон или видео</li>
+                  <li>До 3 уточняющих вопросов в течение суток после ответа</li>
+                </ul>
+              </div>
+              <div>
+                <h3 class="price-col-title">Что не входит</h3>
+                <ul class="price-list">
+                  <li>Другая тема. Отношения и переезд — это две консультации по 25 000 ₸.</li>
+                  <li>Список из 30 быстрых вопросов «да / нет».</li>
+                  <li>Гарантии событий и решения за вас.</li>
+                  <li>Медицинские, психологические и юридические заключения.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="price-divider"></div>
+            <p class="price-note">Цена не зависит от длительности: иногда ясность приходит за 15 минут, иногда разговор идёт полтора часа. Вы платите за разбор, а не за время.</p>
+
+            <div class="price-actions">
+              <a href="https://t.me/kniazeva_tora" target="_blank" rel="noopener" class="btn btn-primary">Написать в Telegram</a>
+              <a href="https://wa.me/77016327755" target="_blank" rel="noopener" class="btn btn-secondary">WhatsApp</a>
+            </div>
+            <p class="price-small">18+ Консультации только для взрослых.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. CASE -->
+      <section class="case-section">
+        <div class="container">
+          <div class="glass case-card" id="caseCard">
+            <div class="case-header">
+              <div>
+                <p class="eyebrow">Пример из практики</p>
+                <h2 class="section-heading gold-gradient-text" style="font-size:34px;line-height:40px;">Как выглядит разбор</h2>
+                <p class="case-small">История изменена и публикуется анонимно.</p>
+              </div>
+              <button type="button" class="btn btn-secondary" id="caseToggleBtn" aria-expanded="false">Открыть пример</button>
+            </div>
+            <div class="case-body">
+              <div class="case-rows">
+                <div>
+                  <h3 class="case-label">С чем пришла:</h3>
+                  <p class="case-text">Женщина не понимала, что происходит с мужем: он отстранился, стал придираться к детям. Она винила себя и думала о разводе.</p>
+                </div>
+                <div>
+                  <h3 class="case-label">Что смотрели:</h3>
+                  <p class="case-text">Не «что он думает», а что происходит с ней самой в этих отношениях: как она проявляется, почему так реагирует. Через нумерологию — особенности мужа: например, человеку с числом 7 свойственно уходить в себя.</p>
+                </div>
+                <div>
+                  <h3 class="case-label">Что изменилось:</h3>
+                  <p class="case-text">Поняв это, клиентка перестала принимать его отстранённость на свой счёт — и смогла спокойно решить, что делать дальше. Решение осталось за ней.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10. ABOUT -->
+      <section class="about-section" id="o-velariya">
+        <div class="container">
+          <img src="assets/img/velariya-bird.png" alt="Символ VELARIYA" class="about-bird">
+          <p class="eyebrow text-center">О VELARIYA</p>
+          <h2 class="section-heading gold-gradient-text text-center">Та, что за завесой</h2>
+
+          <div class="about-content">
+            <p class="about-p">VELARIYA — мой авторский псевдоним и имя профессионального бренда. Первая часть, VEL, связана с английским veil — «вуаль», «покров», «завеса»: граница между видимым и скрытым. Окончание ARIYA придаёт имени женственное и самостоятельное звучание.</p>
+            <p class="about-p">Для меня VELARIYA — это женщина, которая стремится видеть глубже очевидного, замечать взаимосвязи и находить ответы там, где на первый взгляд их не видно. В этом имени соединились интуиция и интеллект, символизм и аналитическое мышление.</p>
+
+            <blockquote class="about-quote">«Мне важно, чтобы человек после нашей работы получал не зависимость от чужого мнения, а больше ясности, понимания и свободы собственного выбора.»</blockquote>
+
+            <h3 class="about-sub">Мои инструменты</h3>
+            <p class="about-p" style="margin-top:12px;">Нумерология — моя основная специализация, ей я занимаюсь 7 лет; Таро — 5 лет. Учусь и практикую системно.</p>
+            <div class="about-points">
+              <div>
+                <h4 class="approach-item-title">Нумерология</h4>
+                <p class="approach-item-text">Западная нумерология, психоматрица на основе квадрата Пифагора, метод Дорис Кастийо Мендоса.</p>
+              </div>
+              <div>
+                <h4 class="approach-item-title">Таро</h4>
+                <p class="approach-item-text">Колоды Райдера — Уэйта и Манара, подход английской школы Таро и собственный метод, сложившийся за годы практики и учёбы у разных преподавателей.</p>
+              </div>
+            </div>
+
+            <h3 class="about-sub">Как я работаю</h3>
+            <div class="about-points">
+              <div>
+                <h4 class="approach-item-title">Запрос вместо гадания</h4>
+                <p class="approach-item-text">Работаем с вашей ситуацией, а не с любопытством «думал ли он обо мне сегодня».</p>
+              </div>
+              <div>
+                <h4 class="approach-item-title">В центре — вы</h4>
+                <p class="approach-item-text">Другого человека смотрим лишь несколькими картами, когда это нужно для конкретики.</p>
+              </div>
+              <div>
+                <h4 class="approach-item-title">Без мистического тумана</h4>
+                <p class="approach-item-text">Объясняю понятным языком, без запугивания и категоричных обещаний. Решение и ответственность — ваши.</p>
+              </div>
+            </div>
+
+            <h3 class="about-sub">С чем я не работаю</h3>
+            <ul class="dont-list">
+              <li>Вопросы смерти, болезней, лечения и беременности как медицинского прогноза.</li>
+              <li>Запросы, где нужно гарантировать событие или решить за человека.</li>
+              <li>Слежка за другими людьми и попытки повлиять на чужую волю.</li>
+              <li>Несовершеннолетние: работаю только со взрослыми.</li>
+            </ul>
+            <p class="about-disclaimer">Консультация не заменяет помощь врача, психолога или юриста.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 11. REVIEWS -->
+      <section class="reviews-section">
+        <div class="container">
+          <div class="reviews-head">
+            <div>
+              <p class="eyebrow">Отзывы</p>
+              <h2 class="section-heading gold-gradient-text">Что говорят после консультации</h2>
+            </div>
+            <div class="reviews-nav">
+              <button class="nav-circle" id="revPrev" aria-label="Предыдущий отзыв">←</button>
+              <button class="nav-circle" id="revNext" aria-label="Следующий отзыв">→</button>
+            </div>
+          </div>
+
+          <div class="reviews-track-wrap">
+            <div class="reviews-track" id="reviewsTrack">
+              <article class="glass review-card">
+                <p class="review-quote">«Вика, хочу сказать огромное спасибо за расклад. Настолько всё проигрывается точно в жизни. Запрос касался работы моего супруга, и я заказывала больше для себя, и наблюдала со стороны, как развиваются события. И вот спустя около двух недель можно с уверенностью сказать, что Вика была права во всём: начиная от признания себя хорошим специалистом, точнее недооценённым хорошим специалистом, до того, почему не остаётся сил и энергии на что-то ещё, кроме работы. Вика, огромная благодарность, ты отличный специалист про глубокие смыслы.»</p>
+                <p class="review-attr"><span class="review-star">✦</span> Клиентка · Расклад о работе супруга</p>
+              </article>
+
+              <article class="glass review-card">
+                <p class="review-quote">«Спасибо, дорогая, всё подробно и всё понятно. Мне прям легче стало.»</p>
+                <p class="review-attr"><span class="review-star">✦</span> Клиентка · Консультация в WhatsApp</p>
+              </article>
+
+              <article class="glass review-card">
+                <p class="review-quote">«Вика, вы большая молодец! Вы прошли тяжёлый путь принятия и вернули себе искренность. И вы очень классный нумеролог, видите всю суть, глубину вопроса. Желаю вам роста и развития!»</p>
+                <p class="review-attr"><span class="review-star">✦</span> Клиентка · Нумерология</p>
+              </article>
+
+              <article class="glass review-card">
+                <p class="review-quote">«Вика, благодарю, дорогая! Твои расклады на год очень точные (девочки, проверила на себе). Всё исполняется! Вика даже моё настроение и состояние считывает на 150%.»</p>
+                <p class="review-attr"><span class="review-star">✦</span> Клиентка · Расклад на год</p>
+              </article>
+
+              <article class="glass review-card">
+                <p class="review-quote">«Спасибо огромное за возможность, которую ты даёшь в познании себя! Это ценно!»</p>
+                <p class="review-attr"><span class="review-star">✦</span> Клиентка · Telegram-канал</p>
+              </article>
+
+              <article class="glass review-card">
+                <p class="review-quote">«Вашему оптимизму и такому позитивному движению вперёд в познании себя и этого мира можно только позавидовать. Вы прямо как генератор, который сам двигается к цели и других вдохновляет. В вас столько искренности. Просто восторг иногда от ваших сообщений.»</p>
+                <p class="review-attr"><span class="review-star">✦</span> Клиентка · Telegram-канал</p>
+              </article>
+            </div>
+          </div>
+
+          <div class="reviews-dots" id="reviewsDots">
+            <button class="review-dot active" aria-label="Отзыв 1"></button>
+            <button class="review-dot" aria-label="Отзыв 2"></button>
+            <button class="review-dot" aria-label="Отзыв 3"></button>
+            <button class="review-dot" aria-label="Отзыв 4"></button>
+            <button class="review-dot" aria-label="Отзыв 5"></button>
+          </div>
+          <p class="reviews-small">Отзывы опубликованы анонимно, имена убраны.</p>
+        </div>
+      </section>
+
+      <!-- 12. FAQ -->
+      <section class="faq-section" id="voprosy">
+        <div class="container">
+          <h2 class="section-heading gold-gradient-text text-center">Частые вопросы</h2>
+
+          <div class="faq-list">
+            <div class="glass faq-item">
+              <button class="faq-btn" aria-expanded="false">
+                <span>Почему цена одна, если консультация может длиться 15 минут или полтора часа?</span>
+                <span class="faq-plus">+</span>
+              </button>
+              <div class="faq-answer">
+                <div class="faq-answer-inner">Вы платите за разбор ситуации: подготовку расклада, нумерологию и ответ. Время разговора зависит от того, сколько нужно, чтобы ситуация стала понятной.</div>
+              </div>
+            </div>
+
+            <div class="glass faq-item">
+              <button class="faq-btn" aria-expanded="false">
+                <span>А если у меня несколько тем?</span>
+                <span class="faq-plus">+</span>
+              </button>
+              <div class="faq-answer">
+                <div class="faq-answer-inner">Каждая тема — отдельная консультация. Например, отношения и переезд — это две консультации. Так каждой ситуации достаётся полноценное внимание.</div>
+              </div>
+            </div>
+
+            <div class="glass faq-item">
+              <button class="faq-btn" aria-expanded="false">
+                <span>Когда платить?</span>
+                <span class="faq-plus">+</span>
+              </button>
+              <div class="faq-answer">
+                <div class="faq-answer-inner">После того как вы расскажете о ситуации и я подтвержу, что могу помочь. Оплата 100% перед подготовкой разбора.</div>
+              </div>
+            </div>
+
+            <div class="glass faq-item">
+              <button class="faq-btn" aria-expanded="false">
+                <span>Что нужно прислать?</span>
+                <span class="faq-plus">+</span>
+              </button>
+              <div class="faq-answer">
+                <div class="faq-answer-inner">Рассказ о ситуации текстом или голосовыми и даты рождения: вашу и, если нужно для темы, другого человека.</div>
+              </div>
+            </div>
+
+            <div class="glass faq-item">
+              <button class="faq-btn" aria-expanded="false">
+                <span>Можно ли узнать, что думает обо мне другой человек?</span>
+                <span class="faq-plus">+</span>
+              </button>
+              <div class="faq-answer">
+                <div class="faq-answer-inner">Я могу посмотреть это несколькими картами, если это нужно для понимания вашей ситуации. Но основной разбор — о вас.</div>
+              </div>
+            </div>
+
+            <div class="glass faq-item">
+              <button class="faq-btn" aria-expanded="false">
+                <span>В каком формате будет ответ?</span>
+                <span class="faq-plus">+</span>
+              </button>
+              <div class="faq-answer">
+                <div class="faq-answer-inner">Письменно, аудио, созвон или видео — выбираем вместе. После ответа в течение суток можно задать до 3 уточняющих вопросов по той же теме.</div>
+              </div>
+            </div>
+
+            <div class="glass faq-item">
+              <button class="faq-btn" aria-expanded="false">
+                <span>Что, если я не согласна с тем, что показали карты?</span>
+                <span class="faq-plus">+</span>
+              </button>
+              <div class="faq-answer">
+                <div class="faq-answer-inner">Решение всегда за вами. Я объясняю, что вижу, а как поступить, выбираете вы.</div>
+              </div>
+            </div>
+
+            <div class="glass faq-item">
+              <button class="faq-btn" aria-expanded="false">
+                <span>Это конфиденциально?</span>
+                <span class="faq-plus">+</span>
+              </button>
+              <div class="faq-answer">
+                <div class="faq-answer-inner">Да. Ваша история остаётся между нами и не публикуется без вашего согласия.</div>
+              </div>
+            </div>
+
+            <div class="glass faq-item">
+              <button class="faq-btn" aria-expanded="false">
+                <span>Из какой страны можно обратиться?</span>
+                <span class="faq-plus">+</span>
+              </button>
+              <div class="faq-answer">
+                <div class="faq-answer-inner">Из любой: консультации проходят онлайн на русском языке. Цена указана в тенге; способ оплаты из других стран подскажу в переписке.</div>
+              </div>
+            </div>
+
+            <div class="glass faq-item">
+              <button class="faq-btn" aria-expanded="false">
+                <span>С чем вы не работаете?</span>
+                <span class="faq-plus">+</span>
+              </button>
+              <div class="faq-answer">
+                <div class="faq-answer-inner">Вопросы смерти, болезней, лечения и беременности как медицинского прогноза; запросы, где нужно гарантировать событие или решить за человека; слежка за другими людьми и попытки повлиять на чужую волю. Работаю только с совершеннолетними.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 13. CONTACTS -->
+      <section class="contacts-section" id="kontakty">
+        <div class="container">
+          <h2 class="section-heading gold-gradient-text text-center">Начнём с вашей ситуации</h2>
+          <p class="contacts-intro">Напишите, что происходит, и я отвечу, смогу ли помочь. Оплата только после первого разговора. Консультации онлайн, на русском языке, часовой пояс Казахстана (UTC+5).</p>
+
+          <div class="contacts-grid">
+            <a href="https://t.me/kniazeva_tora" target="_blank" rel="noopener" class="glass contact-card">
+              <div class="contact-top">
+                <span class="contact-dot"></span>
+                <span class="contact-name">Telegram</span>
+              </div>
+              <span class="contact-handle">@kniazeva_tora</span>
+              <span class="contact-action">Написать →</span>
+            </a>
+
+            <a href="https://wa.me/77016327755" target="_blank" rel="noopener" class="glass contact-card">
+              <div class="contact-top">
+                <span class="contact-dot"></span>
+                <span class="contact-name">WhatsApp</span>
+              </div>
+              <span class="contact-handle">+7 701 632 77 55</span>
+              <span class="contact-action">Написать →</span>
+            </a>
+
+            <a href="https://t.me/knyazeva_tora" target="_blank" rel="noopener" class="glass contact-card">
+              <div class="contact-top">
+                <span class="contact-dot"></span>
+                <span class="contact-name">Telegram-канал</span>
+              </div>
+              <span class="contact-handle">✨ VELARIYA — публикации и эфиры с разборами</span>
+              <span class="contact-action">Открыть канал →</span>
+            </a>
+
+            <a href="https://www.youtube.com/@velariya_official" target="_blank" rel="noopener" class="glass contact-card">
+              <div class="contact-top">
+                <span class="contact-dot"></span>
+                <span class="contact-name">YouTube</span>
+              </div>
+              <span class="contact-handle">VELARIYA · @velariya_official · видео о Таро и нумерологии</span>
+              <span class="contact-action">Смотреть →</span>
+            </a>
+          </div>
+
+          <form class="glass form-card" id="requestForm">
+            <h3 class="form-title">Заявка</h3>
+            <div class="form-row">
+              <input type="text" class="form-input" id="fName" placeholder="Как к вам обращаться *" required>
+              <input type="text" class="form-input" id="fContact" placeholder="Telegram, WhatsApp или телефон *" required>
+            </div>
+            <div class="form-group">
+              <select class="form-select" id="fTopic">
+                <option value="Отношения">Отношения</option>
+                <option value="Самореализация">Самореализация</option>
+                <option value="Выбор и перемены">Выбор и перемены</option>
+                <option value="Повторяющиеся сценарии">Повторяющиеся сценарии</option>
+                <option value="Семья">Семья</option>
+                <option value="Деньги">Деньги</option>
+                <option value="Другое">Другое</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <textarea class="form-textarea" id="fText" placeholder="Коротко о ситуации"></textarea>
+            </div>
+            <label class="checkbox-row">
+              <input type="checkbox" required>
+              <span>Я соглашаюсь на <a href="dokumenty/soglasie-pd.html">обработку персональных данных</a> и принимаю <a href="dokumenty/politika.html">политику конфиденциальности</a>.</span>
+            </label>
+            <label class="checkbox-row">
+              <input type="checkbox">
+              <span><a href="dokumenty/soglasie-rassylka.html">Согласна(-ен) получать рассылку и полезные материалы.</a></span>
+            </label>
+            <button type="submit" class="btn form-submit">Отправить в Telegram</button>
+            <p class="form-note">Заявка уходит вам в мессенджер уже готовым сообщением — вы сами решаете, отправлять ли его. Оплата только после первого разговора.</p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <!-- 14. FOOTER -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <div class="footer-brand-top">
+              <img src="assets/img/velariya-bird.png" alt="VELARIYA" class="footer-logo">
+              <span class="footer-name">VELARIYA</span>
+            </div>
+            <p class="footer-tagline">Та, что за завесой</p>
+            <p class="footer-desc">Глубокая консультация по вашей ситуации с помощью Таро и нумерологии.</p>
+          </div>
+
+          <div class="footer-cols">
+            <div>
+              <h4 class="footer-col-title">Разделы</h4>
+              <ul class="footer-links">
+                <li><a href="#konsultaciya">Консультация</a></li>
+                <li><a href="#temy">Темы</a></li>
+                <li><a href="#o-velariya">О VELARIYA</a></li>
+                <li><a href="#voprosy">Вопросы</a></li>
+                <li><a href="#kontakty">Контакты</a></li>
+              </ul>
+            </div>
+
+            <div>
+              <h4 class="footer-col-title">Связаться</h4>
+              <ul class="footer-links">
+                <li><a href="https://t.me/kniazeva_tora" target="_blank" rel="noopener">Telegram</a></li>
+                <li><a href="https://wa.me/77016327755" target="_blank" rel="noopener">WhatsApp: +7 701 632 77 55</a></li>
+                <li><a href="https://t.me/knyazeva_tora" target="_blank" rel="noopener">Telegram-канал</a></li>
+                <li><a href="https://www.youtube.com/@velariya_official" target="_blank" rel="noopener">YouTube</a></li>
+              </ul>
+            </div>
+
+            <div>
+              <h4 class="footer-col-title">Документы</h4>
+              <ul class="footer-links">
+                <li><a href="dokumenty/oferta.html">Публичная оферта</a></li>
+                <li><a href="dokumenty/politika.html">Политика конфиденциальности</a></li>
+                <li><a href="dokumenty/soglasie-pd.html">Согласие на обработку данных</a></li>
+                <li><a href="dokumenty/soglasie-rassylka.html">Согласие на рассылку</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          © 2026 VELARIYA · ИП Князева · г. Атбасар, Республика Казахстан · Консультации не заменяют помощь врача, психолога или юриста. 18+
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <a href="https://t.me/kniazeva_tora" target="_blank" rel="noopener" class="mobile-float-cta">Написать</a>
+
+  <script>
+    (function () {
+      // Subtle starfield
+      try {
+        const canvas = document.getElementById('starfield');
+        const ctx = canvas.getContext('2d');
+        const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let stars = [];
+        let w = 0, h = 0;
+
+        function initStars() {
+          w = canvas.width = window.innerWidth;
+          h = canvas.height = window.innerHeight;
+          const count = Math.min(110, Math.floor((w * h) / 14000));
+          stars = Array.from({ length: count }, () => ({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            r: Math.random() * 1.1 + 0.3,
+            a: Math.random() * 0.5 + 0.15,
+            speed: Math.random() * 0.015 + 0.004,
+            phase: Math.random() * Math.PI * 2
+          }));
+        }
+
+        function drawStars(t) {
+          ctx.clearRect(0, 0, w, h);
+          for (const s of stars) {
+            const alpha = prefersReduced ? s.a : s.a + Math.sin(t * s.speed + s.phase) * 0.15;
+            ctx.fillStyle = `rgba(243, 227, 195, ${Math.max(0.08, alpha)})`;
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          if (!prefersReduced) requestAnimationFrame(drawStars);
+        }
+
+        initStars();
+        window.addEventListener('resize', initStars);
+        requestAnimationFrame(drawStars);
+      } catch (e) {}
+
+      // Mobile menu
+      const burgerBtn = document.getElementById('burgerBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      const mobileMenuClose = document.getElementById('mobileMenuClose');
+      if (burgerBtn && mobileMenu) {
+        burgerBtn.addEventListener('click', () => {
+          mobileMenu.classList.add('open');
+          burgerBtn.setAttribute('aria-expanded', 'true');
+        });
+        const closeMenu = () => {
+          mobileMenu.classList.remove('open');
+          burgerBtn.setAttribute('aria-expanded', 'false');
+        };
+        mobileMenuClose.addEventListener('click', closeMenu);
+        mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
+      }
+
+      // Flip cards on tap/click
+      document.querySelectorAll('.flip-card').forEach(card => {
+        card.addEventListener('click', (e) => {
+          if (e.target.tagName === 'A') return;
+          card.classList.toggle('flipped');
+        });
+      });
+
+      // Scroll reveal for topic cards & portrait
+      const revealEls = document.querySelectorAll('.reveal-item, .portrait-reveal');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((entry, idx) => {
+            if (entry.isIntersecting) {
+              setTimeout(() => entry.target.classList.add('is-visible'), idx * 70);
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        revealEls.forEach(el => io.observe(el));
+      } else {
+        revealEls.forEach(el => el.classList.add('is-visible'));
+      }
+
+      // Timeline scroll progress
+      const timeline = document.getElementById('timeline');
+      const timelineFill = document.getElementById('timelineFill');
+      const timelineItems = document.querySelectorAll('.timeline-item');
+      if (timeline && timelineFill) {
+        const updateTimeline = () => {
+          const rect = timeline.getBoundingClientRect();
+          const vh = window.innerHeight;
+          const progress = Math.min(1, Math.max(0, (vh * 0.65 - rect.top) / rect.height));
+          timelineFill.style.height = (progress * 100) + '%';
+          timelineItems.forEach((item, i) => {
+            if (progress >= i / timelineItems.length) {
+              item.classList.add('active');
+            }
+          });
+        };
+        window.addEventListener('scroll', updateTimeline, { passive: true });
+        updateTimeline();
+      }
+
+      // Case expandable card
+      const caseCard = document.getElementById('caseCard');
+      const caseToggleBtn = document.getElementById('caseToggleBtn');
+      if (caseCard && caseToggleBtn) {
+        caseToggleBtn.addEventListener('click', () => {
+          const isOpen = caseCard.classList.toggle('open');
+          caseToggleBtn.setAttribute('aria-expanded', String(isOpen));
+          caseToggleBtn.textContent = isOpen ? 'Скрыть пример' : 'Открыть пример';
+        });
+      }
+
+      // Reviews carousel
+      const track = document.getElementById('reviewsTrack');
+      const dots = document.querySelectorAll('.review-dot');
+      const prevBtn = document.getElementById('revPrev');
+      const nextBtn = document.getElementById('revNext');
+      let revIndex = 0;
+      const maxIndex = 4;
+
+      function updateCarousel() {
+        if (!track) return;
+        const cardWidth = track.children[0].getBoundingClientRect().width + 24;
+        track.style.transform = `translateX(-${revIndex * cardWidth}px)`;
+        dots.forEach((d, i) => d.classList.toggle('active', i === revIndex));
+      }
+
+      if (prevBtn && nextBtn) {
+        prevBtn.addEventListener('click', () => {
+          revIndex = Math.max(0, revIndex - 1);
+          updateCarousel();
+        });
+        nextBtn.addEventListener('click', () => {
+          revIndex = Math.min(maxIndex, revIndex + 1);
+          updateCarousel();
+        });
+        dots.forEach((dot, i) => {
+          dot.addEventListener('click', () => {
+            revIndex = i;
+            updateCarousel();
+          });
+        });
+      }
+
+      // FAQ accordion
+      document.querySelectorAll('.faq-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = btn.closest('.faq-item');
+          const isOpen = item.classList.toggle('open');
+          btn.setAttribute('aria-expanded', String(isOpen));
+        });
+      });
+
+      // Form submit -> Telegram
+      const requestForm = document.getElementById('requestForm');
+      if (requestForm) {
+        requestForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          window.open('https://t.me/kniazeva_tora', '_blank', 'noopener');
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
