@@ -1642,6 +1642,11 @@
       }
     }
   </style>
+  <style>
+    /* Без горизонтальной прокрутки на телефоне: туманности и карусель отзывов выходят за край экрана */
+    html { overflow-x: hidden; }
+    @supports (overflow: clip) { html, body { overflow-x: clip; } }
+  </style>
 </head>
 <body>
   <canvas id="starfield" aria-hidden="true"></canvas>
