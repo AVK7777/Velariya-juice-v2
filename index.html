@@ -2662,5 +2662,17 @@
       }
     })();
   </script>
+  <script>
+    /* Фото в «Подходе»: Juice ждёт появления элемента с clip-path: inset(100%), у которого нулевая площадь, поэтому следим за рамкой вокруг фото */
+    (function () {
+      var pr = document.querySelector('.portrait-reveal');
+      if (!pr || !pr.parentElement) return;
+      if (!('IntersectionObserver' in window)) { pr.classList.add('is-visible'); return; }
+      var o = new IntersectionObserver(function (en) {
+        if (en[0].isIntersecting) { pr.classList.add('is-visible'); o.disconnect(); }
+      }, { threshold: .12 });
+      o.observe(pr.parentElement);
+    })();
+  </script>
 </body>
 </html>
